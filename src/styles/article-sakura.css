@@ -283,7 +283,7 @@ html {
 /* Every article retains authored prose spaces and manual newlines. */
 .article-prose [data-source-whitespace="true"] {
   white-space: break-spaces;
-  tab-size: 4;
+  tab-size: 2em;
   text-indent: 0;
 }
 

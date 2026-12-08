@@ -26,6 +26,9 @@ assert.equal(text(result[1]), '第四行   ');
 assert.match(attribute(result[1], 'style'), /--source-empty-lines: 2/);
 assert.ok(result[0].childNodes.some((node) => node.tagName === 'strong'));
 assert.ok(result[0].childNodes.some((node) => node.tagName === 'a'));
+const typoraTabs = paragraphs(await render('\u200b\t**第一段**\n\n\u200b\t\t第二段'));
+assert.deepEqual(typoraTabs.map(text), ['\u200b\t第一段', '\u200b\t\t第二段']);
+assert.ok(typoraTabs[0].childNodes.some((node) => node.tagName === 'strong'));
 assert.equal(text(paragraphs(await render('第一行\\\n第二行'))[0]), '第一行\n第二行');
 const oneSeparator = paragraphs(await render('第一段\n\n第二段'));
 assert.equal(oneSeparator.length, 2);
@@ -85,6 +88,9 @@ for (const name of files) {
 }
 const css = await readFile(new URL('../src/styles/article-sakura.css', import.meta.url), 'utf8');
 assert.match(css, /\[data-source-whitespace="true"\]\s*\{[^}]*white-space:\s*break-spaces/);
+assert.match(css, /\[data-source-whitespace="true"\]\s*\{[^}]*tab-size:\s*2em;/);
+const travelPage = await readFile(new URL('../src/pages/travel/[slug].astro', import.meta.url), 'utf8');
+assert.match(travelPage, /\[data-source-whitespace="true"\]\)\s*\{[^}]*tab-size:\s*2em;/);
 assert.match(css, /\[data-source-spacing="true"\]\s*\{[^}]*margin-block:\s*calc\(/);
 assert.match(css, /min\(var\(--source-empty-lines, 0\), 1\) \* 0\.65em/);
 assert.match(css, /max\(0, var\(--source-empty-lines, 0\) - 1\)/);
