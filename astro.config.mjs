@@ -55,6 +55,10 @@ export default defineConfig({
   markdown: {
     shikiConfig: {
       theme: 'github-light',
+      langAlias: {
+        Python: 'python',
+        JSON: 'json',
+      },
     },
     processor: unified({
       remarkPlugins: [remarkMath, remarkProseWhitespace, remarkArticleImagePerformance],
